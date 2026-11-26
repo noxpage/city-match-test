@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#f8f7ff">
+<meta name="description" content="测一测你的生活节奏、职业偏好与城市气质，找到最适合自己的理想城市。">
+<title>你适合的城市｜城市性格匹配测试</title>
+<style>
+:root{--navy:#17294b;--purple:#7560d8;--purple2:#9a83ef;--orange:#f2a04d;--pink:#e77eae;--blue:#6689df;--ink:#283653;--muted:#77819a;--paper:#fff;--bg:#f7f7fc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0}
+.app{max-width:480px;min-height:100vh;margin:0 auto;background:#fff;position:relative;overflow:hidden;box-shadow:0 10px 50px #26345b12}
+.topline{height:5px;background:linear-gradient(90deg,#7663d7,#e8a0b9,#f4b05c)}
+.page{display:none;min-height:calc(100vh - 5px);padding:28px 23px 34px;animation:fade .35s ease}
+.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{text-align:center;padding-top:22px;position:relative}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#8b83bd;font-weight:700}
+h1{font-size:clamp(38px,10vw,54px);line-height:1.15;letter-spacing:1px;color:var(--navy);margin:13px 0 16px;font-weight:900}
+h1 em{font-style:normal;color:#eea04e}
+.subtitle{font-size:15px;color:#5f6982;letter-spacing:1px;margin:0}
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:13px;padding:15px 35px;border-radius:999px;color:#fff;font-size:19px;font-weight:800;letter-spacing:1px;background:linear-gradient(110deg,#7862d8,#6652c7);box-shadow:0 8px 18px #7462d84a;transition:.2s}
+.primary:active{transform:scale(.98)}
+.hero .primary{margin-top:27px;min-width:220px}
+.hero .primary span{font-size:23px}
+.traits{margin:28px auto 0;display:grid;gap:10px;max-width:330px;text-align:left}
+.trait{display:flex;align-items:center;gap:13px;padding:10px 15px;border-radius:18px;background:#f3f1fc}
+.trait:nth-child(2){background:#fff5ed}.trait:nth-child(3){background:#f0f4ff}.trait:nth-child(4){background:#fff1f6}
+.trait-icon{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;color:white;font-size:21px;flex-shrink:0;background:#8876dc}
+.trait:nth-child(2) .trait-icon{background:#efa95f}.trait:nth-child(3) .trait-icon{background:#7191dc}.trait:nth-child(4) .trait-icon{background:#e487b5}
+.trait b{display:block;font-size:15px;color:#273653}.trait small{display:block;color:#7a8296;font-size:12px;margin-top:3px}
+.city-art{width:100%;height:218px;margin:25px auto 0;display:block}
+.footnote{font-size:11px;color:#a1a5b4;text-align:center;margin-top:18px;line-height:1.7}
+.progress-wrap{margin:7px 0 26px}
+.progress-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#8a91a4;margin-bottom:9px}
+.progress{height:7px;background:#efedf8;border-radius:9px;overflow:hidden}.bar{height:100%;width:12.5%;background:linear-gradient(90deg,#7862d8,#efa5b8);border-radius:9px;transition:width .25s}
+.q-kicker{font-size:12px;color:#8879d4;font-weight:800;letter-spacing:2px}
+.question{font-size:25px;line-height:1.4;color:var(--navy);font-weight:850;margin:12px 0 9px}
+.q-desc{font-size:13px;color:#8991a4;margin:0 0 23px}
+.options{display:grid;gap:12px}
+.option{width:100%;text-align:left;padding:16px 16px;border:1.5px solid #eceaf4;border-radius:16px;background:#fff;color:#34415e;display:flex;align-items:center;gap:12px;transition:.18s}
+.option:active,.option.selected{border-color:#8c7ae0;background:#f6f3ff;box-shadow:0 4px 14px #7560d817}
+.opt-dot{width:29px;height:29px;border-radius:10px;background:#f0edfc;color:#7864d4;display:grid;place-items:center;font-size:13px;font-weight:800;flex-shrink:0}
+.option.selected .opt-dot{background:#7864d4;color:white}
+.opt-text{font-size:14px;line-height:1.5}
+.quiz-actions{display:flex;gap:10px;margin-top:28px}
+.secondary{padding:14px 19px;border-radius:999px;background:#f1f0f7;color:#747b90;font-weight:700}
+.next{flex:1}
+.result-head{text-align:center;padding-top:10px}
+.result-tag{display:inline-block;background:#f2efff;color:#7866d4;border-radius:30px;padding:7px 14px;font-size:12px;font-weight:800;letter-spacing:1px}
+.result-title{font-size:35px;color:var(--navy);font-weight:900;margin:15px 0 4px}
+.result-city{color:#ed9e4e}
+.match{font-size:13px;color:#8a91a4}
+.score-ring{width:116px;height:116px;border-radius:50%;margin:20px auto 16px;background:conic-gradient(#806bdd var(--score),#eeecf7 0);display:grid;place-items:center;position:relative}
+.score-ring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:white}
+.score-inner{position:relative;text-align:center}.score-inner strong{display:block;font-size:29px;color:#7662d5}.score-inner small{font-size:10px;color:#9299aa}
+.result-card{background:#faf9ff;border:1px solid #efedf8;border-radius:20px;padding:18px;margin:18px 0}
+.result-card h3{margin:0 0 10px;font-size:16px;color:var(--navy)}
+.result-card p{margin:0;font-size:13px;line-height:1.85;color:#68738b}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tag{font-size:11px;padding:6px 10px;border-radius:30px;background:#efedfb;color:#7968ca}
+.city-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.city-mini{padding:12px;border-radius:14px;background:#fff;border:1px solid #efedf7}
+.city-mini b{font-size:14px;color:#33415d}.city-mini small{display:block;color:#8a91a4;margin-top:4px;font-size:11px}
+.result-actions{display:grid;gap:10px;margin-top:22px}.result-actions .primary{width:100%;font-size:16px}
+.outline{background:white;border:1.5px solid #ded9f4;color:#7662d5;border-radius:999px;padding:13px;font-weight:750}
+.toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);background:#263653;color:#fff;padding:10px 16px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:5}.toast.show{opacity:1}
+@media(min-width:600px){body{padding:24px 0}.app{border-radius:25px;min-height:850px}.page{min-height:850px}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="topline"></div>
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="eyebrow">CITY PERSONALITY TEST</div>
+    <h1>你适合的<em>城市</em></h1>
+    <p class="subtitle">基于生活偏好，匹配你的理想城市</p>
+    <button class="primary" onclick="startQuiz()">点击测试 <span>→</span></button>
+  </div>
+  <svg class="city-art" viewBox="0 0 430 240" role="img" aria-label="梦幻城市天际线插画">
+    <defs><linearGradient id="tower" x2="0" y2="1"><stop stop-color="#83a9e8"/><stop offset="1" stop-color="#7665c9"/></linearGradient><linearGradient id="sun" x2="1" y2="1"><stop stop-color="#ffe2d3"/><stop offset="1" stop-color="#f8c7d7"/></linearGradient></defs>
+    <circle cx="105" cy="145" r="105" fill="url(#sun)" opacity=".75"/><circle cx="315" cy="155" r="92" fill="#f2efff"/>
+    <path d="M0 210 Q85 185 155 211 T300 205 T430 207 V240 H0Z" fill="#e9e5fa"/>
+    <g fill="url(#tower)" opacity=".95"><rect x="8" y="94" width="39" height="122" rx="2"/><path d="M8 94h39v9H8z" fill="#6e83c7"/><path d="M17 110h22v4H17zm0 12h22v4H17zm0 12h22v4H17zm0 12h22v4H17zm0 12h22v4H17zm0 12h22v4H17z" fill="#c2d1f3"/>
+    <path d="M80 28h43l-8 188H90z"/><path d="M88 38h27l-3 15H91z" fill="#e6efff"/><path d="M95 74h22v3H95zm-1 20h21v3H94zm-1 20h21v3H93z" fill="#a8b6e9"/>
+    <rect x="157" y="80" width="10" height="136"/><circle cx="162" cy="95" r="5"/><circle cx="162" cy="145" r="19"/><rect x="153" y="145" width="18" height="71"/><path d="M151 145h22l-4 8h-14z" fill="#b9c9f4"/>
+    <rect x="218" y="120" width="58" height="96"/><path d="M212 120l35-27 35 27z" fill="#273f76"/><path d="M217 137h60v8h-60zm0 26h60v7h-60zm0 26h60v7h-60z" fill="#9fb3e7"/><path d="M242 93v-12h10v12" fill="#273f76"/>
+    </g>
+    <g fill="#f4a6b9"><circle cx="36" cy="208" r="22"/><circle cx="64" cy="216" r="25"/><circle cx="185" cy="220" r="27"/><circle cx="210" cy="215" r="22"/><circle cx="340" cy="215" r="27"/></g>
+    <g fill="#f5b15e"><path d="M0 197h88l-8 10H8z"/><path d="M13 190l20-18 20 18z"/><rect x="18" y="190" width="31" height="8"/></g>
+    <g fill="#fff" opacity=".8"><circle cx="300" cy="48" r="3"/><circle cx="330" cy="75" r="2"/><circle cx="190" cy="45" r="2"/></g>
+  </svg>
+  <div class="traits">
+    <div class="trait"><div class="trait-icon">♫</div><div><b>生活节奏</b><small>快慢由你选择</small></div></div>
+    <div class="trait"><div class="trait-icon">▱</div><div><b>职业发展</b><small>机会多元广阔</small></div></div>
+    <div class="trait"><div class="trait-icon">☼</div><div><b>气候偏好</b><small>找到舒适的你</small></div></div>
+    <div class="trait"><div class="trait-icon">⌂</div><div><b>文化氛围</b><small>融入城市气质</small></div></div>
+  </div>
+  <p class="footnote">共 8 道题 · 约 2 分钟 · 即时生成专属城市报告<br>本测试为兴趣与生活方式参考，不构成迁居或就业建议</p>
+</section>
+
+<section class="page" id="quiz">
+  <div class="progress-wrap"><div class="progress-head"><span id="stepText">QUESTION 01 / 08</span><span id="percent">12%</span></div><div class="progress"><div class="bar" id="bar"></div></div></div>
+  <div class="q-kicker" id="qKicker">YOUR LIFESTYLE</div>
+  <div class="question" id="question"></div><p class="q-desc" id="qDesc">选择最符合你真实想法的一项</p>
+  <div class="options" id="options"></div>
+  <div class="quiz-actions"><button class="secondary" onclick="prevQuestion()">上一步</button><button class="primary next" id="nextBtn" onclick="nextQuestion()">下一题 →</button></div>
+</section>
+
+<section class="page" id="result">
+  <div class="result-head">
+    <span class="result-tag">YOUR CITY MATCH</span>
+    <div class="result-title">你的理想城市是<br><span class="result-city" id="cityName">杭州</span></div>
+    <div class="match">根据你的生活偏好生成 · 仅供娱乐与自我探索</div>
+    <div class="score-ring" id="scoreRing"><div class="score-inner"><strong id="score">92%</strong><small>匹配指数</small></div></div>
+  </div>
+  <div class="result-card"><h3>✦ 你的城市性格画像</h3><p id="profile"></p><div class="tags" id="tags"></div></div>
+  <div class="result-card"><h3>⌖ 为什么这座城市适合你</h3><p id="reason"></p></div>
+  <div class="result-card"><h3>也值得考虑的城市</h3><div class="city-grid" id="alternatives"></div></div>
+  <div class="result-card"><h3>给你的生活建议</h3><p id="advice"></p></div>
+  <div class="result-actions"><button class="primary" onclick="shareResult()">复制我的测试结果 ↗</button><button class="outline" onclick="restart()">重新测试</button></div>
+  <p class="footnote">城市匹配结果由本页面内置规则生成，不代表客观排名。城市生活体验因个人情况而异。</p>
+</section>
+</div>
+<div class="toast" id="toast">已复制</div>
+<script>
+const questions=[
+ {k:"LIFESTYLE",q:"你理想中的日常生活节奏是？",d:"没有标准答案，选你真正喜欢的状态",a:[["A","高效快节奏，喜欢不断向前"],["B","张弛有度，工作生活都重要"],["C","慢一点更舒服，享受日常"],["D","热闹充实，生活越丰富越好"]]},
+ {k:"CAREER",q:"选择一座城市，你最看重什么？",d:"想象未来三年，你希望获得什么",a:[["A","更多行业机会和成长空间"],["B","稳定的发展与宜居环境"],["C","创业氛围和自由度"],["D","多元文化与国际化视野"]]},
+ {k:"CLIMATE",q:"你最喜欢哪种天气？",d:"气候会悄悄影响每天的幸福感",a:[["A","四季分明，春秋舒适"],["B","温暖湿润，绿意充足"],["C","阳光充足，冬天也不太冷"],["D","能接受多变天气，不太挑剔"]]},
+ {k:"CULTURE",q:"周末你更愿意怎样度过？",d:"选一个最让你期待的周末",a:[["A","逛展、看演出、探索新店"],["B","公园散步、咖啡馆、看书"],["C","美食探店、朋友聚会、夜生活"],["D","徒步、骑行、亲近自然"]]},
+ {k:"COST",q:"对于生活成本，你的态度是？",d:"考虑住房、交通、餐饮等日常开销",a:[["A","愿意为机会和便利支付更高成本"],["B","希望收入与生活成本比较平衡"],["C","更看重性价比和生活舒适度"],["D","可以灵活调整，体验优先"]]},
+ {k:"SOCIAL",q:"你希望身边是怎样的人群？",d:"城市氛围也来自与你同行的人",a:[["A","目标感强、行动力强的人"],["B","友善松弛、重视生活的人"],["C","有创意、敢尝试新事物的人"],["D","多元开放、来自不同地方的人"]]},
+ {k:"SPACE",q:"你更喜欢怎样的城市空间？",d:"选择让你感到自在的环境",a:[["A","摩天大楼、便利交通、繁华商圈"],["B","湖泊绿地、街巷与舒适社区"],["C","山水相依、烟火气浓的街区"],["D","海滨风光、开阔现代的城市"]]},
+ {k:"FUTURE",q:"三年后的你，希望生活是什么样？",d:"最后一题，凭直觉选择",a:[["A","事业突破，拥有更多可能"],["B","生活稳定，身心都舒展"],["C","做喜欢的事，活得自在有趣"],["D","视野开阔，持续探索世界"]]}
+];
+const cities={
+ sh:{name:"上海",desc:"你有强烈的探索欲和目标感，喜欢高效率、丰富资源与多元机会。你愿意走出舒适区，也期待通过努力打开更多人生选项。",reason:"上海拥有丰富的行业资源、文化活动与国际化生活场景，适合重视职业成长、城市便利和多元体验的你。",advice:"先明确自己想进入的行业和生活预算，再选择通勤半径合适的区域。大城市的机会很多，找到适合自己的节奏比一味追求速度更重要。",tags:["目标感强","喜欢探索","高效生活","多元开放"]},
+ hz:{name:"杭州",desc:"你既希望拥有发展机会，也不想牺牲生活质感。你重视效率，但更懂得给自己留出空间，是理性与松弛兼具的生活派。",reason:"杭州兼具数字经济产业、创业氛围与湖山自然环境，适合希望兼顾职业成长、生活品质和自然体验的人。",advice:"可以重点关注产业集聚区与地铁沿线，平衡工作机会和日常通勤。周末给自己留一点时间，去公园、湖边或城市街区走走。",tags:["平衡感强","热爱自然","重视品质","温和进取"]},
+ cd:{name:"成都",desc:"你很懂得生活，也愿意按照自己的节奏成长。比起单纯追逐速度，你更看重烟火气、人际连接和日常幸福感。",reason:"成都的美食文化、休闲氛围和多样生活场景，对重视生活体验、社交和城市烟火气的人很有吸引力。",advice:"可以结合工作地点选择生活半径，体验不同片区的日常氛围。保持自己的职业规划，同时享受城市丰富的休闲生活。",tags:["生活家","松弛自在","热爱美食","重视连接"]},
+ sz:{name:"深圳",desc:"你行动力强，喜欢新鲜事物，也愿意为想要的生活主动争取。你对变化的接受度高，适合在充满活力的环境里持续成长。",reason:"深圳创新产业活跃、城市年轻且开放，适合关注科技、创业、职业机会和效率生活的人。",advice:"明确自己的行业方向，优先研究目标公司和岗位分布。深圳生活节奏较快，提前规划住房、通勤和休息时间会更从容。",tags:["行动派","敢于尝试","成长导向","年轻活力"]},
+ gz:{name:"广州",desc:"你喜欢真实、有温度的生活。你既能适应城市的繁忙，也珍惜熟悉的人情味、美食和便利的日常。",reason:"广州商业活力与生活烟火气并存，美食、交通和多元街区让城市生活有丰富层次，适合重视实用与舒适的人。",advice:"多体验不同区域的生活氛围，结合工作地点和交通线路选居住地。让生活便利、饮食习惯和社交圈成为长期幸福感的一部分。",tags:["务实亲和","热爱烟火气","适应力强","重视便利"]},
+ su:{name:"苏州",desc:"你偏爱细腻、安静又有品质的生活。你不一定追求最热闹的舞台，但希望工作稳定、环境舒适，日子有自己的韵律。",reason:"苏州兼具产业基础、古城文化与园林水乡环境，适合重视生活秩序、文化氛围和城市舒适度的人。",advice:"可以比较园区、姑苏等不同区域的工作机会与生活配套。关注岗位所在位置，避免只被城市风景吸引而忽略通勤现实。",tags:["细腻审美","偏爱安静","稳定务实","文化感知"]},
+ cq:{name:"重庆",desc:"你热情、有趣，喜欢有个性、有层次的城市。你不害怕变化，反而容易被独特的城市气质和浓厚的人情味吸引。",reason:"重庆拥有鲜明的山城空间、丰富的美食和独特的城市景观，适合喜欢城市个性、社交体验和生活烟火气的人。",advice:"实地体验坡道、轨道交通和不同片区的通勤方式。选择居住地时，把日常路线走一遍，比只看网上的城市印象更可靠。",tags:["热情鲜活","喜欢新奇","烟火气","个性鲜明"]},
+ qd:{name:"青岛",desc:"你向往开阔、舒适和有呼吸感的生活。你重视自然环境，也希望城市能提供足够的便利与发展空间。",reason:"青岛有海滨景观、宜人的部分季节气候和鲜明的城市文化，适合喜欢海边、户外活动与相对舒展生活的人。",advice:"留意季节性气候差异和目标行业的岗位分布。若考虑长期生活，建议在不同季节分别体验，再判断是否真正适合自己。",tags:["向往自由","亲近自然","舒适优先","热爱户外"]}
+};
+const map={A:["sh","sz","sh","sh","sh","sz","sh","sz"],B:["hz","hz","hz","su","hz","hz","hz","su"],C:["cd","cd","gz","cd","cd","cd","cq","cd"],D:["gz","sh","qd","qd","su","sh","qd","qd"]};
+let index=0,answers=[];
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0)}
+function startQuiz(){index=0;answers=[];renderQuestion();showPage("quiz")}
+function renderQuestion(){
+ const q=questions[index];document.getElementById("stepText").textContent=`QUESTION ${String(index+1).padStart(2,"0")} / 08`;
+ document.getElementById("percent").textContent=Math.round((index+1)/8*100)+"%";
+ document.getElementById("bar").style.width=((index+1)/8*100)+"%";
+ document.getElementById("qKicker").textContent=q.k;document.getElementById("question").textContent=q.q;document.getElementById("qDesc").textContent=q.d;
+ document.getElementById("options").innerHTML=q.a.map(([key,label])=>`<button class="option ${answers[index]===key?"selected":""}" onclick="choose('${key}')"><span class="opt-dot">${key}</span><span class="opt-text">${label}</span></button>`).join("");
+ document.getElementById("nextBtn").textContent=index===7?"查看我的城市 →":"下一题 →";
+}
+function choose(k){answers[index]=k;renderQuestion()}
+function nextQuestion(){if(!answers[index]){toast("先选择一个最符合你的答案哦");return}if(index<7){index++;renderQuestion()}else showResult()}
+function prevQuestion(){if(index>0){index--;renderQuestion()}else showPage("home")}
+function showResult(){
+ const scores={sh:0,hz:0,cd:0,sz:0,gz:0,su:0,cq:0,qd:0};
+ answers.forEach((a,i)=>{scores[map[a][i]]+=1});
+ const sorted=Object.entries(scores).sort((a,b)=>b[1]-a[1]);const [id,points]=sorted[0];const c=cities[id];const pct=Math.min(98,Math.round(76+points/8*22));
+ document.getElementById("cityName").textContent=c.name;document.getElementById("score").textContent=pct+"%";document.getElementById("scoreRing").style.setProperty("--score",pct+"%");
+ document.getElementById("profile").textContent=c.desc;document.getElementById("reason").textContent=c.reason;document.getElementById("advice").textContent=c.advice;
+ document.getElementById("tags").innerHTML=c.tags.map(t=>`<span class="tag">${t}</span>`).join("");
+ document.getElementById("alternatives").innerHTML=sorted.slice(1,3).map(([key,val])=>`<div class="city-mini"><b>${cities[key].name}</b><small>偏好吻合 ${Math.round(val/8*100)}%</small></div>`).join("");
+ window.currentResult={city:c.name,score:pct,desc:c.desc,tags:c.tags.join("、")};showPage("result");
+}
+function shareResult(){const r=window.currentResult;const t=`我测出的理想城市是：${r.city}！城市匹配指数 ${r.score}%\\n${r.desc}\\n我的城市性格：${r.tags}\\n你也来测测适合自己的城市吧！`;if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(()=>toast("结果已复制，快去分享吧！")).catch(()=>fallbackCopy(t))}else fallbackCopy(t)}
+function fallbackCopy(t){const el=document.createElement("textarea");el.value=t;document.body.appendChild(el);el.select();try{document.execCommand("copy");toast("结果已复制，快去分享吧！")}catch(e){toast("请长按选择文字复制")}el.remove()}
+function restart(){index=0;answers=[];showPage("home")}
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1900)}
+</script>
+</body></html>
